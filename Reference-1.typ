@@ -1047,3 +1047,24 @@ $display(f'(x) = lim_(h->0) (sqrt(x + h) - sqrt(x))/h dot (sqrt(x + h) + sqrt(x)
 
     Position $s(t)$ $->$ velocity $v(t) = s'(t)$ $->$ acceleration $a(t) = v'(t) = s''(t)$
 ]
+
+== Section 3.3 Differentiation Rules
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false,
+)[*Differentiation Rules* ( $f$, $g$ differentiable, $c$ constant) \ 
+    #line(length: 100%, stroke: (thickness: .1pt))
+    #table(columns: (auto, 1fr), stroke: none, inset: 8pt,
+      [Constant:], [$display(d/(d x) c = 0)$],
+      [Power:], [$display(d/(d x) x^n = n x^(n - 1))$, $n$ any real number],
+      [Sum/Difference:], [$(f plus.minus g)' = f' plus.minus g'$],
+      [Constant multiple:], [$c dot f' = c f'$],
+      [Product:], [$(f dot g)' = f'(g) + f(g')$],
+      [Quotient:], [$display(f'/g') = (f'(g) - f(g'))/ g^2$, $g != 0$]
+      )
+      Rewrite roots and fractions as power *before* differentiating: $display(sqrt(x) = x^(1/2))$, $display(c/x^n = c x^(-n))$
+]
