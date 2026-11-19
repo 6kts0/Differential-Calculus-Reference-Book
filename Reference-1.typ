@@ -1048,7 +1048,7 @@ $display(f'(x) = lim_(h->0) (sqrt(x + h) - sqrt(x))/h dot (sqrt(x + h) + sqrt(x)
     Position $s(t)$ $->$ velocity $v(t) = s'(t)$ $->$ acceleration $a(t) = v'(t) = s''(t)$
 ]
 
-== Section 3.3 Differentiation Rules
+== Sec 3.3 Differentiation Rules
 
 #block(
   fill: rgb("#57575710"),
@@ -1067,4 +1067,560 @@ $display(f'(x) = lim_(h->0) (sqrt(x + h) - sqrt(x))/h dot (sqrt(x + h) + sqrt(x)
       [Quotient:], [$display(f'/g') = (f'(g) - f(g'))/ g^2$, $g != 0$]
       )
       Rewrite roots and fractions as power *before* differentiating: $display(sqrt(x) = x^(1/2))$, $display(c/x^n = c x^(-n))$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.7]
+] <Example-3.7>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Power, Sum, and Constant Multiple Rules
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = 3x^4 - 5x^2 + 7$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = 3(4x^3) - 5(2x) + 0 = 12x^3 - 10x$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.8]
+] <Example-3.8>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Product Rule
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = (x^2 + 1)(2x - 3)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = (2x)(2x - 3) + (x^2 + 1)(2) = 4x^2 - 6x + 2x^2 + 2 = 6x^2 - 6x + 2$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.9]
+] <Example-3.9>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Quotient Rule
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $display(f(x) = (5x^2)/(4x + 3))$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f'(x) = ((10x)(4x + 3) - (5x^2)(4))/(4x + 3)^2 = (40x^2 + 30x - 20x^2)/(4x + 3)^2 = (20x^2 + 30x)/(4x + 3)^2)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.10]
+] <Example-3.10>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Negative Exponent
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $display(f(x) = 6/x^2)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f(x) = 6x^(-2) => f'(x) = 6(-2)x^(-3) = -12/x^3)$
+]
+
+#line(length: 100%)
+
+== Sec 3.4 Derivatives as Rates of Change
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Rates of Change* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (auto, 1fr), stroke: none, inset: 8pt,
+      [Approximation], [$f(a + h) approx f(a) + f'(a) h$],
+      [Motion], [$v(t) = s'(t)$, #h(0.5em) $a(t) = v'(t) = s''(t)$, #h(0.5em) speed $= |v(t)|$],
+      [], [At rest: $v = 0$. #h(0.5em) Speeding up: $v$ and $a$ same sign. #h(0.5em) Slowing down: opposite signs.],
+      [Marginal], [$"MC"(x) = C'(x) approx C(x + 1) - C(x)$ #h(0.5em) (same for revenue $R$ and profit $P$)],
+    )
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.11]
+] <Example-3.11>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Particle Motion
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $s(t) = t^3 - 9t^2 + 24t$, $t >= 0$. Find $v(t)$, $a(t)$, and when the particle is at rest.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $v(t) = 3t^2 - 18t + 24 = 3(t - 2)(t - 4), quad a(t) = 6t - 18$
+
+  $v(t) = 0 => t = 2, t = 4$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.12]
+] <Example-3.12>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Marginal Cost
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $C(x) = 0.01x^2 + 5x + 100$. Estimate the cost of producing the 101st item.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $C'(x) = 0.02x + 5 => C'(100) = 2 + 5 = 7 => approx \$7$
+
+  Check: $C(101) - C(100) = 7.01$
+]
+
+#line(length: 100%)
+
+== Sec 3.5 Derivatives of Trigonometric Functions
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Trigonometric Derivatives* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (1fr, 1fr), stroke: none, inset: 8pt,
+      [$display(d/(d x) sin x = cos x)$], [$display(d/(d x) cos x = -sin x)$],
+      [$display(d/(d x) tan x = sec^2 x)$], [$display(d/(d x) cot x = -csc^2 x)$],
+      [$display(d/(d x) sec x = sec x tan x)$], [$display(d/(d x) csc x = -csc x cot x)$],
+    )
+    "co-" functions ($cos$, $cot$, $csc$) have a negative derivative. Derivatives of $sin x$ repeat every 4: $sin -> cos -> -sin -> -cos -> sin$.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.13]
+] <Example-3.13>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Product with a Trig Function
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = x^2 sin x$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = 2x sin x + x^2 cos x$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.14]
+] <Example-3.14>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Deriving $d/(d x) tan x$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Show $display(d/(d x) tan x = sec^2 x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(d/(d x) (sin x)/(cos x) = (cos x cos x - sin x (-sin x))/(cos^2 x) = (cos^2 x + sin^2 x)/(cos^2 x) = 1/(cos^2 x) = sec^2 x)$
+]
+
+#line(length: 100%)
+
+== Sec 3.6 The Chain Rule
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Chain Rule* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display(d/(d x) f(g(x)) = f'(g(x)) g'(x)) quad quad display((d y)/(d x) = (d y)/(d u) dot (d u)/(d x))$]
+    Power–chain: $display(d/(d x) [g(x)]^n = n [g(x)]^(n - 1) g'(x))$
+
+    Three functions: $display(d/(d x) f(g(h(x))) = f'(g(h(x))) g'(h(x)) h'(x))$
+
+    Work outside → in: differentiate the outer function, keep the inside, multiply by the derivative of the inside.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.15]
+] <Example-3.15>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Power–Chain Rule
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = (3x^2 + 1)^5$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = 5(3x^2 + 1)^4 dot 6x = 30x(3x^2 + 1)^4$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.16]
+] <Example-3.16>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Trig Composition
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = sin(x^3)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = cos(x^3) dot 3x^2 = 3x^2 cos(x^3)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.17]
+] <Example-3.17>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Three Layers
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = cos^2(4x) = [cos(4x)]^2$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = 2cos(4x) dot (-sin(4x)) dot 4 = -8 sin(4x) cos(4x)$
+]
+
+#line(length: 100%)
+
+== Sec 3.7 Derivatives of Inverse Functions
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Inverse Function Theorem* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display((f^(-1))'(x) = 1/(f'(f^(-1)(x))))$, #h(0.5em) provided $f'(f^(-1)(x)) != 0$]
+    Rational powers: $display(d/(d x) x^(m/n) = m/n x^(m/n - 1))$
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Inverse Trigonometric Derivatives* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (1fr, 1fr), stroke: none, inset: 4pt,
+      [$display(d/(d x) arcsin x = 1/sqrt(1 - x^2))$], [$display(d/(d x) arccos x = -1/sqrt(1 - x^2))$],
+      [$display(d/(d x) arctan x = 1/(1 + x^2))$], [$display(d/(d x) op("arccot") x = -1/(1 + x^2))$],
+      [$display(d/(d x) op("arcsec") x = 1/(|x| sqrt(x^2 - 1)))$], [$display(d/(d x) op("arccsc") x = -1/(|x| sqrt(x^2 - 1)))$],
+    )
+    With chain rule: replace $x$ with $g(x)$ and multiply by $g'(x)$.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.18]
+] <Example-3.18>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Inverse Function Theorem
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f(x) = x^3 + x$. Find $(f^(-1))'(2)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f(1) = 2 => f^(-1)(2) = 1, quad f'(x) = 3x^2 + 1 => f'(1) = 4$
+
+  $display((f^(-1))'(2) = 1/(f'(1)) = 1/4)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.19]
+] <Example-3.19>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Inverse Tangent with Chain Rule
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = arctan(x^2)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f'(x) = 1/(1 + (x^2)^2) dot 2x = (2x)/(1 + x^4))$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.20]
+] <Example-3.20>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Inverse Sine with Chain Rule
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = arcsin(3x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f'(x) = 1/sqrt(1 - (3x)^2) dot 3 = 3/sqrt(1 - 9x^2))$
+]
+
+#line(length: 100%)
+
+== Sec 3.8 Implicit Differentiation
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Strategy* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    1. Differentiate both sides with respect to $x$; each $y$ term gets a factor $display((d y)/(d x))$ (chain rule).
+
+    2. Move all $display((d y)/(d x))$ terms to one side. #h(1fr) 3. Factor out $display((d y)/(d x))$ and solve.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.21]
+] <Example-3.21>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Tangent Line to a Circle
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find the tangent line to $x^2 + y^2 = 25$ at $(3, -4)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(2x + 2y (d y)/(d x) = 0 => (d y)/(d x) = -x/y)$
+
+  $display((d y)/(d x) |_((3, -4)) = -3/(-4) = 3/4)$
+
+  $display(y + 4 = 3/4 (x - 3) => y = 3/4 x - 25/4)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.22]
+] <Example-3.22>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Solving for $d y \/ d x$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $display((d y)/(d x))$ for $x^3 sin y + y = 4x + 3$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(3x^2 sin y + x^3 cos y (d y)/(d x) + (d y)/(d x) = 4)$
+
+  $display((d y)/(d x)(x^3 cos y + 1) = 4 - 3x^2 sin y => (d y)/(d x) = (4 - 3x^2 sin y)/(x^3 cos y + 1))$
+]
+
+#line(length: 100%)
+
+== Sec 3.9 Derivatives of Exponential and Logarithmic Functions
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Exponential and Logarithmic Derivatives* ($a > 0$, $a != 1$) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (1fr, 1fr), stroke: none, inset: 4pt,
+      [$display(d/(d x) e^x = e^x)$], [$display(d/(d x) e^(g(x)) = e^(g(x)) g'(x))$],
+      [$display(d/(d x) a^x = a^x ln a)$], [$display(d/(d x) a^(g(x)) = a^(g(x)) ln a dot g'(x))$],
+      [$display(d/(d x) ln|x| = 1/x)$], [$display(d/(d x) ln g(x) = (g'(x))/(g(x)))$],
+      [$display(d/(d x) log_a x = 1/(x ln a))$], [$display(d/(d x) log_a g(x) = (g'(x))/(g(x) ln a))$],
+    )
+    Expand logs first: $ln(A B) = ln A + ln B$, #h(0.5em) $ln(A/B) = ln A - ln B$, #h(0.5em) $ln A^n = n ln A$
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Logarithmic Differentiation* (use for $f(x)^(g(x))$ or messy products/quotients) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    1. $ln y = ln f(x)$ #h(1fr) 2. Expand with log properties #h(1fr) 3. Differentiate: $display((y')/y = dots)$ #h(1fr) 4. $y' = y(dots)$, substitute $y$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.23]
+] <Example-3.23>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Natural Exponential
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = x e^(3x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = (1)e^(3x) + x(3e^(3x)) = e^(3x)(1 + 3x)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.24]
+] <Example-3.24>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Natural Logarithm
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for $f(x) = ln(x^2 + 1)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f'(x) = (2x)/(x^2 + 1))$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.25]
+] <Example-3.25>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  General Base
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f'(x)$ for a. $f(x) = 3^(x^2)$ #h(2em) b. $f(x) = log_2(5x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  a. $f'(x) = 3^(x^2) ln 3 dot 2x = 2x ln 3 dot 3^(x^2)$
+
+  b. $display(f'(x) = 5/(5x ln 2) = 1/(x ln 2))$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.26]
+] <Example-3.26>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Variable Base and Exponent
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $y'$ for $y = x^x$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $ln y = x ln x => display((y')/y = ln x + x dot 1/x = ln x + 1) => y' = x^x (ln x + 1)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 3.27]
+] <Example-3.27>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Products and Quotients
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $y'$ for $display(y = (x^2 sqrt(x + 1))/(x - 3)^4)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(ln y = 2 ln x + 1/2 ln(x + 1) - 4 ln(x - 3))$
+
+  $display((y')/y = 2/x + 1/(2(x + 1)) - 4/(x - 3) => y' = (x^2 sqrt(x + 1))/(x - 3)^4 (2/x + 1/(2(x + 1)) - 4/(x - 3)))$
 ]
