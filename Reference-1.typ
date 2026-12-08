@@ -16,13 +16,13 @@
   numbering: n => numbering("1.1", chap.get(), n),
 )
 
-// Heading styles (match the original #text titles)
+// Heading styles 
 #show heading.where(level: 1): it => block(above: 1.2em, below: 0.8em, text(size: 15pt, weight: "bold", it.body))
 #show heading.where(level: 2): it => block(above: 1.1em, below: 0.7em, text(size: 13pt, weight: "bold", it.body))
 #show heading.where(level: 3): it => block(above: 1.1em, below: 0.7em, text(fill: rgb("#7d1e1e"), size: 13pt, weight: "bold", it.body))
 #show outline.entry.where(level: 1): set text(weight: "bold")
 
-// Header, Contact-info, title
+// Header, Contact, title
 #align(right)[#text(size:8pt)[*Differential Calculus*]]
 #align(right)[#text(size:8pt)[*Faba kouyate*]]
 #align(right)[#text(size:8pt)[*(619) 215-3789*]]
@@ -289,7 +289,6 @@ different.
 
 === One-Sided Limits
 
-
 #block(
   fill: rgb("#57575710"),
   inset: 10pt,
@@ -495,22 +494,9 @@ different.
 $display(lim_(x->3) (2x^2 - 3x + 1)/(5x + 4) = (2(9) - 9 + 1)/(15 + 4) = 10/19)$
 ]
 
-#block(
-  fill: rgb("#57575710"),
-  inset: 10pt,
-  width: 100%,
-  radius: 0pt,
-  breakable: false
-)[*Strategy: Substitution Gives $0/0$* \
-    #line(length:100%, stroke: (thickness: 0.1pt))
-    Factor and cancel #h(1fr) Rationalize (conjugate) #h(1fr) Combine fractions (common denominator)
-
-    $a/0$ with $a != 0$: the limit is $plus.minus infinity$ or DNE. Check one-sided signs.
-]
-
 #block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
   #text(fill: rgb(0,0,0), size: 10pt,)[Example 2.6]
-] <Example-2.6>
+]) <Example-2.6>
 
 #text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
   Factor and Cancel
@@ -1521,7 +1507,9 @@ $display(f'(x) = lim_(h->0) (sqrt(x + h) - sqrt(x))/h dot (sqrt(x + h) + sqrt(x)
   width: 100%,
   radius: 0pt,
   breakable: false
-)[*Logarithmic Differentiation* (use for $f(x)^(g(x))$ or messy products/quotients) \
+)
+
+[*Logarithmic Differentiation* (use for $f(x)^(g(x))$ or messy products/quotients) \
     #line(length:100%, stroke: (thickness: 0.1pt))
     1. $ln y = ln f(x)$ #h(1fr) 2. Expand with log properties #h(1fr) 3. Differentiate: $display((y')/y = dots)$ #h(1fr) 4. $y' = y(dots)$, substitute $y$
 ]
@@ -1623,4 +1611,828 @@ $display(f'(x) = lim_(h->0) (sqrt(x + h) - sqrt(x))/h dot (sqrt(x + h) + sqrt(x)
   $display(ln y = 2 ln x + 1/2 ln(x + 1) - 4 ln(x - 3))$
 
   $display((y')/y = 2/x + 1/(2(x + 1)) - 4/(x - 3) => y' = (x^2 sqrt(x + 1))/(x - 3)^4 (2/x + 1/(2(x + 1)) - 4/(x - 3)))$
+]
+
+#pagebreak(weak: true)
+#chap.update(4)
+#counter(figure.where(kind: image)).update(0)
+= Chapter 4 Applications of Derivatives
+== sec 4.1 Related Rates
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Strategy* \
+  #line(length:100%, stroke: (thickness: 0.1pt))
+  1. Draw and label a picture. Assign variables to quanitites that change with $t$.
+  
+  2. Write the given rate(s) and the unknown rate as derivatives: e.g $display((d V) / (d t) 3)$, find $display((d r)/(d t))$
+  
+  3. Write an equation relating the variables (geometry, Pythagorean theorem, similar triangles, trig).
+  
+  4. Differentiate both sides implicitly with respect to $t$ chain rule.
+
+  5. Substitute known values *after* differentiating, the solve for the unknown rate.
+]
+
+#block(inset: 5pt, width: auto, radius: 0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0, 0, 0))[Example]
+] <Example-4.1> 
+
+#text(fill: rgb("7d1e1e"), size: 9pt, weight: "bold")[
+  Inflating a Balloon
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Air is pumped into a spherical balloon at $3$ cm#super[3]/s. Find the rate the radius increases when $r = 3$ cm.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(V = 4/3 pi r^3 => (d V)/(d t) = 4 pi r^2 (d r)/(d t))$
+
+  $display(3 = 4 pi (3)^2 (d r)/(d t) => (d r)/(d t) = 3/(36 pi) = 1/(12 pi))$ cm/s
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.2]
+] <Example-4.2>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Sliding Ladder
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  A $10$ ft ladder leans against a wall. The bottom slides away at $2$ ft/s. How fast is the top sliding down when the bottom is $6$ ft from the wall?
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(x^2 + y^2 = 100 => 2x (d x)/(d t) + 2y (d y)/(d t) = 0)$
+
+  $x = 6 => y = sqrt(100 - 36) = 8$
+
+  $display(6(2) + 8 (d y)/(d t) = 0 => (d y)/(d t) = -3/2)$ ft/s $quad$ (top slides down at $3/2$ ft/s)
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.3]
+] <Example-4.3>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Filling a Conical Tank
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  An inverted cone has top radius $2$ m and height $4$ m. Water flows in at $2$ m#super[3]/min. Find the rate the water level rises when $h = 3$ m.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Similar triangles: $display(r/h = 2/4 => r = h/2)$
+
+  $display(V = 1/3 pi r^2 h = 1/3 pi (h/2)^2 h = (pi h^3)/12 => (d V)/(d t) = (pi h^2)/4 (d h)/(d t))$
+
+  $display(2 = (pi (3)^2)/4 (d h)/(d t) => (d h)/(d t) = 8/(9 pi))$ m/min
+]
+
+#line(length: 100%)
+
+== Sec 4.2 Linear Approximations and Differentials
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Definition (Linear Approximation)* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$L(x) = f(a) + f'(a)(x - a) quad quad f(x) approx L(x)$ for $x$ near $a$]
+    $L(x)$ is the tangent line at $a$ (the *linearization* of $f$ at $a$). Choose $a$ near $x$ where $f(a)$ is easy to compute.
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Differentials* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$d y = f'(x) d x quad quad Delta y = f(x + d x) - f(x) approx d y$]
+    #table(columns: (auto, 1fr), stroke: none, inset: 4pt,
+      [Absolute error], [$Delta q approx d q$],
+      [Relative error], [$display((d q)/q)$],
+      [Percentage error], [$display((d q)/q dot 100%)$],
+    )
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.4]
+] <Example-4.4>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Linear Approximation of $sqrt(x)$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find the linear approximation of $f(x) = sqrt(x)$ at $x = 9$ and estimate $sqrt(9.1)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f(9) = 3 quad f'(x) = 1/(2 sqrt(x)) => f'(9) = 1/6)$
+
+  $display(L(x) = 3 + 1/6 (x - 9))$
+
+  $display(sqrt(9.1) approx L(9.1) = 3 + 0.1/6 approx 3.0167)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.5]
+] <Example-4.5>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Approximating Change with Differentials
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $y = x^2 + 2x$. Compute $Delta y$ and $d y$ at $x = 3$ with $d x = 0.1$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $Delta y = f(3.1) - f(3) = (9.61 + 6.2) - (9 + 6) = 0.81$
+
+  $d y = (2x + 2) d x = (8)(0.1) = 0.8$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.6]
+] <Example-4.6>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Propagated Error
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  A circle's radius is measured as $5$ cm with error $plus.minus 0.1$ cm. Estimate the error and percentage error in the area.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $A = pi r^2 => d A = 2 pi r d r = 2 pi (5)(0.1) = pi approx 3.14$ cm#super[2]
+
+  $display((d A)/A = pi/(25 pi) = 0.04 => 4%)$
+]
+
+#line(length: 100%)
+
+== Sec 4.3 Maxima and Minima
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Definition* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (auto, 1fr), stroke: none, inset: 4pt,
+      [Absolute max], [$f(c) >= f(x)$ for all $x$ in the domain (absolute min: $f(c) <= f(x)$)],
+      [Local max], [$f(c) >= f(x)$ for all $x$ in an open interval containing $c$ (local min: $<=$)],
+      [Critical point], [$c$ in the domain of $f$ with $f'(c) = 0$ or $f'(c)$ undefined],
+    )
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Theorems* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    *Extreme Value Theorem:* $f$ continuous on $[a, b]$ $=>$ $f$ has an absolute max and an absolute min on $[a, b]$.
+
+    *Fermat's Theorem:* $f$ has a local extremum at $c$ and $f'(c)$ exists $=>$ $f'(c) = 0$. Local extrema occur only at critical points.
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Strategy (Closed Interval Method)* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    1. Find critical points in $(a, b)$; evaluate $f$ at each. #h(1fr) 2. Evaluate $f(a)$ and $f(b)$. #h(1fr) 3. Largest = abs max, smallest = abs min.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.7]
+] <Example-4.7>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Absolute Extrema on a Closed Interval
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find the absolute extrema of $f(x) = x^3 - 3x^2 - 9x + 1$ on $[-2, 4]$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 => x = -1, x = 3$
+
+  $f(-2) = -1, quad f(-1) = 6, quad f(3) = -26, quad f(4) = -19$
+
+  Absolute max $6$ at $x = -1$; absolute min $-26$ at $x = 3$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.8]
+] <Example-4.8>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Critical Point Where $f'$ Is Undefined
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find the absolute extrema of $f(x) = x^(2\/3)$ on $[-1, 8]$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f'(x) = 2/(3 root(3, x)))$: never $0$, undefined at $x = 0$
+
+  $f(-1) = 1, quad f(0) = 0, quad f(8) = 4$
+
+  Absolute max $4$ at $x = 8$; absolute min $0$ at $x = 0$
+]
+
+#line(length: 100%)
+
+== Sec 4.4 The Mean Value Theorem
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Theorems* ($f$ continuous on $[a, b]$, differentiable on $(a, b)$) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    *Rolle's Theorem:* $f(a) = f(b) quad => quad exists c in (a, b)$ with $f'(c) = 0$
+
+    *Mean Value Theorem:* #h(0.5em) $display(exists c in (a, b): quad f'(c) = (f(b) - f(a))/(b - a))$
+
+    Tangent slope at $c$ = secant slope over $[a, b]$ (instantaneous rate = average rate).
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Corollaries* (on an interval $I$) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (1fr, 1fr), stroke: none, inset: 4pt,
+      [$f'(x) = 0 => f$ constant], [$f'(x) = g'(x) => f(x) = g(x) + C$],
+      [$f'(x) > 0 => f$ increasing], [$f'(x) < 0 => f$ decreasing],
+    )
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.9]
+] <Example-4.9>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Rolle's Theorem
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Verify Rolle's Theorem for $f(x) = x^2 - 4x$ on $[0, 4]$ and find $c$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Polynomial $=>$ continuous and differentiable. $f(0) = 0 = f(4)$
+
+  $f'(c) = 2c - 4 = 0 => c = 2 in (0, 4)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.10]
+] <Example-4.10>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Mean Value Theorem
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $c$ satisfying the MVT for $f(x) = sqrt(x)$ on $[0, 9]$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display((f(9) - f(0))/(9 - 0) = (3 - 0)/9 = 1/3)$
+
+  $display(1/(2 sqrt(c)) = 1/3 => sqrt(c) = 3/2 => c = 9/4 in (0, 9))$
+]
+
+#line(length: 100%)
+
+== Sec 4.5 Derivatives and the Shape of a Graph
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*First Derivative Test* ($c$ a critical point) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    $f'$ changes $+ -> -$ at $c$ $=>$ local max #h(1fr) $f'$ changes $- -> +$ at $c$ $=>$ local min #h(1fr) no sign change $=>$ neither
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Concavity* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    $f'' > 0 =>$ concave up ($f'$ increasing) #h(1fr) $f'' < 0 =>$ concave down ($f'$ decreasing)
+
+    *Inflection point:* $f$ continuous at $c$ and concavity changes at $c$. Candidates: $f''(c) = 0$ or $f''(c)$ undefined.
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Second Derivative Test* ($f'(c) = 0$) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    $f''(c) > 0 =>$ local min #h(1fr) $f''(c) < 0 =>$ local max #h(1fr) $f''(c) = 0 =>$ inconclusive (use the first derivative test)
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.11]
+] <Example-4.11>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  First Derivative Test
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find the intervals of increase/decrease and local extrema of $f(x) = x^3 - 3x^2 + 1$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = 3x^2 - 6x = 3x(x - 2) = 0 => x = 0, x = 2$
+
+  #table(columns: 4, stroke: 0.1pt, inset: 4pt, align: center,
+    [Interval], [$(-infinity, 0)$], [$(0, 2)$], [$(2, infinity)$],
+    [Sign of $f'$], [$+$], [$-$], [$+$],
+    [$f$], [increasing], [decreasing], [increasing],
+  )
+
+  Local max $f(0) = 1$; local min $f(2) = 8 - 12 + 1 = -3$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.12]
+] <Example-4.12>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Concavity and Inflection Points
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find the intervals of concavity and inflection points of $f(x) = x^3 - 3x^2 + 1$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f''(x) = 6x - 6 = 0 => x = 1$
+
+  #table(columns: 3, stroke: 0.1pt, inset: 4pt, align: center,
+    [Interval], [$(-infinity, 1)$], [$(1, infinity)$],
+    [Sign of $f''$], [$-$], [$+$],
+    [$f$], [concave down], [concave up],
+  )
+
+  Inflection point: $(1, f(1)) = (1, -1)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.13]
+] <Example-4.13>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Second Derivative Test
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Classify the critical points of $f(x) = x^4 - 8x^2$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $f'(x) = 4x^3 - 16x = 4x(x - 2)(x + 2) = 0 => x = 0, plus.minus 2$
+
+  $f''(x) = 12x^2 - 16$
+
+  $f''(0) = -16 < 0 =>$ local max $f(0) = 0$
+
+  $f''(plus.minus 2) = 32 > 0 =>$ local min $f(plus.minus 2) = 16 - 32 = -16$
+]
+
+#line(length: 100%)
+
+== Sec 4.6 Limits at Infinity and Asymptotes
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Definition* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    $display(lim_(x->infinity) f(x) = L)$ or $display(lim_(x->-infinity) f(x) = L) quad => quad y = L$ is a *horizontal asymptote* of $f$.
+
+    $display(lim_(x->infinity) (f(x) - (m x + b)) = 0) quad => quad y = m x + b$ is an *oblique asymptote* of $f$.
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Key Limits at Infinity* ($n > 0$) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (1fr, 1fr), stroke: none, inset: 8pt,
+      [$display(lim_(x->plus.minus infinity) 1/x^n = 0)$], [$display(lim_(x->infinity) e^x = infinity), quad display(lim_(x->-infinity) e^x = 0)$],
+      [$display(lim_(x->infinity) ln x = infinity)$], [$display(lim_(x->plus.minus infinity) arctan x = plus.minus pi/2)$],
+    )
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Rational Functions* $display(f(x) = p(x)/q(x))$, $deg p = n$, $deg q = m$ \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (auto, 1fr), stroke: none, inset: 4pt,
+      [$n < m$], [$y = 0$],
+      [$n = m$], [$y = $ (leading coefficient of $p$) / (leading coefficient of $q$)],
+      [$n = m + 1$], [No horizontal asymptote; oblique asymptote = quotient from long division],
+      [$n > m$], [$display(lim_(x->plus.minus infinity) f(x) = plus.minus infinity)$],
+    )
+    Strategy: divide numerator and denominator by the highest power of $x$ in the denominator. $sqrt(x^2) = |x|$; for $x -> -infinity$, $|x| = -x$.
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Strategy (Curve Sketching)* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    1. Domain #h(1fr) 2. Intercepts #h(1fr) 3. Vertical, horizontal, oblique asymptotes #h(1fr) 4. $f'$: increase/decrease, local extrema #h(1fr) 5. $f''$: concavity, inflection points
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.14]
+] <Example-4.14>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Rational Function
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(lim_(x->infinity) (3x^2 - 2x + 1)/(5x^2 + 4))$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(lim_(x->infinity) (3 - 2/x + 1/x^2)/(5 + 4/x^2) = (3 - 0 + 0)/(5 + 0) = 3/5 => y = 3/5)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.15]
+] <Example-4.15>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Square Root as $x -> -infinity$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(lim_(x->-infinity) (2x + 1)/sqrt(4x^2 + 1))$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $x < 0 => sqrt(4x^2 + 1) = |x| sqrt(4 + 1/x^2) = -x sqrt(4 + 1/x^2)$
+
+  $display(lim_(x->-infinity) (2x + 1)/(-x sqrt(4 + 1/x^2)) = lim_(x->-infinity) (2 + 1/x)/(-sqrt(4 + 1/x^2)) = 2/(-2) = -1)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.16]
+] <Example-4.16>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Oblique Asymptote
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find all asymptotes of $display(f(x) = (x^2 + 3x + 1)/(x + 1))$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Long division: $display(f(x) = x + 2 - 1/(x + 1))$
+
+  $display(lim_(x->plus.minus infinity) (f(x) - (x + 2)) = lim_(x->plus.minus infinity) (-1)/(x + 1) = 0 =>)$ oblique asymptote $y = x + 2$
+
+  $x = -1$: numerator $= -1 != 0 =>$ vertical asymptote $x = -1$
+]
+
+#line(length: 100%)
+
+== Sec 4.7 Applied Optimization Problems
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Strategy* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    1. Draw and label a picture; assign variables.
+
+    2. Write the *objective function* (the quantity to maximize/minimize).
+
+    3. Use the *constraint* equation to write the objective in one variable.
+
+    4. Find the domain of the objective.
+
+    5. Find critical points. Closed interval: compare with endpoints. Open interval: use the first or second derivative test.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.17]
+] <Example-4.17>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Maximizing Area
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $100$ ft of fencing encloses a rectangle. Find the dimensions that maximize the area.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Constraint: $2x + 2y = 100 => y = 50 - x$
+
+  $A(x) = x(50 - x) = 50x - x^2, quad 0 <= x <= 50$
+
+  $A'(x) = 50 - 2x = 0 => x = 25$
+
+  $A(0) = 0, quad A(25) = 625, quad A(50) = 0 => 25$ ft $times 25$ ft, $A = 625$ ft#super[2]
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.18]
+] <Example-4.18>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Maximizing Volume of an Open Box
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Squares of side $x$ are cut from the corners of a $24$ in $times 24$ in sheet and the sides folded up. Maximize the volume.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $V(x) = x(24 - 2x)^2, quad 0 <= x <= 12$
+
+  $V'(x) = (24 - 2x)^2 + x dot 2(24 - 2x)(-2) = (24 - 2x)(24 - 6x) = 0 => x = 12, x = 4$
+
+  $V(0) = 0, quad V(4) = 4(16)^2 = 1024, quad V(12) = 0 => x = 4$ in, $V = 1024$ in#super[3]
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.19]
+] <Example-4.19>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Minimizing Surface Area
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  A closed cylindrical can holds $1000$ cm#super[3]. Find $r$ and $h$ that minimize the surface area.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Constraint: $display(pi r^2 h = 1000 => h = 1000/(pi r^2))$
+
+  $display(S(r) = 2 pi r^2 + 2 pi r h = 2 pi r^2 + 2000/r quad r > 0)$
+
+  $display(S'(r) = 4 pi r - 2000/r^2 = 0 => r^3 = 500/pi => r = root(3, 500/pi) approx 5.42)$ cm
+
+  $display(S''(r) = 4 pi + 4000/r^3 > 0 =>)$ min $quad display(h = 1000/(pi r^2) = 2 r approx 10.84)$ cm
+]
+
+#line(length: 100%)
+
+== Sec 4.8 L'Hôpital's Rule
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*L'Hôpital's Rule* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    If $display(lim_(x->a) f(x)/g(x))$ has the form $display(0/0)$ or $display((plus.minus infinity)/(plus.minus infinity))$, then
+    #align(center)[$display(lim_(x->a) f(x)/g(x) = lim_(x->a) (f'(x))/(g'(x)))$]
+    Holds for $a = plus.minus infinity$ and one-sided limits. Differentiate numerator and denominator *separately* (not the quotient rule). Verify the form before each application.
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Other Indeterminate Forms* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (auto, 1fr), stroke: none, inset: 4pt,
+      [$0 dot infinity$], [Rewrite $display(f g = f/(1\/g))$ or $display(g/(1\/f))$ to get $0/0$ or $infinity/infinity$],
+      [$infinity - infinity$], [Combine into one fraction (common denominator) or factor],
+      [$1^infinity, 0^0, infinity^0$], [$y = f^g => ln y = g ln f$. Find $display(lim ln y = L) => display(lim y = e^L)$],
+    )
+    Growth rates as $x -> infinity$: $ln x$ #h(0.3em) $<<$ #h(0.3em) $x^p$ ($p > 0$) #h(0.3em) $<<$ #h(0.3em) $e^x$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.20]
+] <Example-4.20>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Form $0\/0$ (Applied Twice)
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(lim_(x->0) (1 - cos x)/x^2)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(0/0: quad lim_(x->0) (sin x)/(2x) quad (0/0) quad = lim_(x->0) (cos x)/2 = 1/2)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.21]
+] <Example-4.21>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Form $infinity\/infinity$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(lim_(x->infinity) x^2/e^x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(infinity/infinity: quad lim_(x->infinity) (2x)/e^x quad (infinity/infinity) quad = lim_(x->infinity) 2/e^x = 0)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.22]
+] <Example-4.22>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Form $0 dot infinity$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(lim_(x->0^+) x ln x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(lim_(x->0^+) (ln x)/(1\/x) quad (-infinity/infinity) quad = lim_(x->0^+) (1\/x)/(-1\/x^2) = lim_(x->0^+) (-x) = 0)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.23]
+] <Example-4.23>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Form $infinity - infinity$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(lim_(x->0^+) (1/x - 1/(sin x)))$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(lim_(x->0^+) (sin x - x)/(x sin x) quad (0/0) quad = lim_(x->0^+) (cos x - 1)/(sin x + x cos x) quad (0/0))$
+
+  $display(= lim_(x->0^+) (-sin x)/(2 cos x - x sin x) = 0/2 = 0)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 4.24]
+] <Example-4.24>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Form $1^infinity$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(lim_(x->infinity) (1 + 1/x)^x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(y = (1 + 1/x)^x => ln y = x ln(1 + 1/x) = (ln(1 + 1\/x))/(1\/x) quad (0/0))$
+
+  $display(lim_(x->infinity) ln y = lim_(x->infinity) (1/(1 + 1\/x) dot (-1\/x^2))/(-1\/x^2) = lim_(x->infinity) 1/(1 + 1\/x) = 1)$
+
+  $display(=> lim_(x->infinity) (1 + 1/x)^x = e^1 = e)$
 ]
