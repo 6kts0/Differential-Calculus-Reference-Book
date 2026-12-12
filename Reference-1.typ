@@ -2436,3 +2436,603 @@ $display(f'(x) = lim_(h->0) (sqrt(x + h) - sqrt(x))/h dot (sqrt(x + h) + sqrt(x)
 
   $display(=> lim_(x->infinity) (1 + 1/x)^x = e^1 = e)$
 ]
+
+#pagebreak(weak:true)
+#chap.update(5)
+#counter(figure.where(kind:image)).update(0)
+= Chapter 5 Integration
+== Sec 5.1 Approximating Areas
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Sigma Notation*
+    #line(length: 100%, stroke: (thickness: .1pt))
+    #align(center)[$display(sum_(i=1)^n a_i = a_1 + a_2 + dots + a_n)$]
+    #table(columns: (1fr, 1fr), stroke: none, inset:10pt,
+      [$display(sum_(i=1) ^n i = (n(n+1))/2)$], 
+      [$display(sum_(i=1) ^n c = n c)$], 
+      [$display(sum_(i=1) ^n i^2 = (n(n+1)(2n+1))/6)$],
+      [$display(sum_(i=1) ^n c a_i) = c(sum_(i=1) ^n a_i)$],
+      [$display(sum_(i=1) ^n i^3 = (n^2(n+1)^2)/4)$],
+      [$display(sum_(i=1) ^n (a_i plus.minus b_i) = sum_(i=1) ^n a_i plus.minus sum_(i=1) ^n b_i)$],
+      )
+]
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Riemann Sums* ($f$ on $[a, b]$, $n$ subintervals) \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display(Delta x = (b - a)/n) quad quad x_i = a + i Delta x$]
+    #table(columns: (auto, 1fr), stroke: none, inset: 4pt,
+      [Left], [$display(L_n = sum_(i=0)^(n - 1) f(x_i) Delta x)$],
+      [Right], [$display(R_n = sum_(i=1)^n f(x_i) Delta x)$],
+      [Midpoint], [$display(M_n = sum_(i=1)^n f((x_(i - 1) + x_i)/2) Delta x)$],
+    )
+    $f$ increasing: $L_n$ underestimates, $R_n$ overestimates (reversed if $f$ decreasing).
+
+    Exact area: $display(A = lim_(n->infinity) R_n = lim_(n->infinity) L_n)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.1]
+] <Example-5.1>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Evaluating a Sum
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(sum_(i=1)^10 (2i^2 - 3))$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(2 sum_(i=1)^10 i^2 - sum_(i=1)^10 3 = 2 dot (10(11)(21))/6 - 10(3) = 2(385) - 30 = 740)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.2]
+] <Example-5.2>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Left and Right Endpoint Approximations
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Compute $L_4$ and $R_4$ for $f(x) = x^2$ on $[0, 2]$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(Delta x = (2 - 0)/4 = 0.5)$; $quad x_i: 0, 0.5, 1, 1.5, 2$; $quad f(x_i): 0, 0.25, 1, 2.25, 4$
+
+  $L_4 = 0.5(0 + 0.25 + 1 + 2.25) = 0.5(3.5) = 1.75$
+
+  $R_4 = 0.5(0.25 + 1 + 2.25 + 4) = 0.5(7.5) = 3.75$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.3]
+] <Example-5.3>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Exact Area as a Limit
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find the area under $f(x) = x^2$ on $[0, 2]$ using $display(lim_(n->infinity) R_n)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(Delta x = 2/n) quad quad display(x_i = (2i)/n => f(x_i) = (4i^2)/n^2)$
+
+  $display(R_n = sum_(i=1)^n (4i^2)/n^2 dot 2/n = 8/n^3 sum_(i=1)^n i^2 = 8/n^3 dot (n(n + 1)(2n + 1))/6)$
+
+  $display(A = lim_(n->infinity) (8(n + 1)(2n + 1))/(6n^2) = (8 dot 2)/6 = 8/3)$
+]
+
+#line(length: 100%)
+
+== Sec 5.2 The Definite Integral
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Definition* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display(integral_a^b f(x) d x = lim_(n->infinity) sum_(i=1)^n f(x_i^*) Delta x)$]
+    $f$ = integrand, $a$ = lower limit, $b$ = upper limit. Continuous on $[a, b]$ $=>$ integrable.
+
+    *Net signed area:* $display(integral_a^b f(x) d x = A_"above" - A_"below")$ #h(1fr) *Total area:* $display(integral_a^b |f(x)| d x)$
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Properties* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (1fr, 1fr), stroke: none, inset: 8pt,
+      [$display(integral_a^a f(x) d x = 0)$], [$display(integral_b^a f(x) d x = -integral_a^b f(x) d x)$],
+      [$display(integral_a^b (f plus.minus g) d x = integral_a^b f d x plus.minus integral_a^b g d x)$], [$display(integral_a^b c f(x) d x = c integral_a^b f(x) d x)$],
+      [$display(integral_a^b f d x + integral_b^c f d x = integral_a^c f d x)$], [$f >= g$ on $[a, b]$ $=> display(integral_a^b f d x >= integral_a^b g d x)$],
+    )
+    $m <= f(x) <= M$ on $[a, b]$ $=> display(m(b - a) <= integral_a^b f(x) d x <= M(b - a))$
+
+    *Average value:* $display(f_"avg" = 1/(b - a) integral_a^b f(x) d x)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.4]
+] <Example-5.4>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Using Geometry
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral_(-3)^3 sqrt(9 - x^2) d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $y = sqrt(9 - x^2) => x^2 + y^2 = 9$, $y >= 0$: upper semicircle, $r = 3$
+
+  $display(integral_(-3)^3 sqrt(9 - x^2) d x = 1/2 pi (3)^2 = (9 pi)/2)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.5]
+] <Example-5.5>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Net Signed Area vs. Total Area
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  For $f(x) = x - 2$ on $[0, 4]$, find the net signed area and the total area.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $[0, 2]$: triangle below, $A = 1/2(2)(2) = 2$ #h(2em) $[2, 4]$: triangle above, $A = 1/2(2)(2) = 2$
+
+  Net: $display(integral_0^4 (x - 2) d x = 2 - 2 = 0)$ #h(2em) Total: $display(integral_0^4 |x - 2| d x = 2 + 2 = 4)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.6]
+] <Example-5.6>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Using Properties
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(integral_0^5 f(x) d x = 10)$, $display(integral_0^5 g(x) d x = 3)$, $display(integral_0^2 f(x) d x = 4)$. Find a. $display(integral_0^5 (2f(x) - 3g(x)) d x)$ #h(1em) b. $display(integral_2^5 f(x) d x)$ #h(1em) c. $display(integral_5^0 g(x) d x)$
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  a. $2(10) - 3(3) = 11$
+
+  b. $display(integral_2^5 f d x = integral_0^5 f d x - integral_0^2 f d x = 10 - 4 = 6)$
+
+  c. $display(integral_5^0 g d x = -integral_0^5 g d x = -3)$
+]
+
+#line(length: 100%)
+
+== Sec 5.3 The Fundamental Theorem of Calculus
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Mean Value Theorem for Integrals* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$f$ continuous on $[a, b]$ $quad => quad exists c in [a, b]$ with $display(f(c) = 1/(b - a) integral_a^b f(x) d x)$]
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Fundamental Theorem of Calculus, Part 1* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display(F(x) = integral_a^x f(t) d t) quad => quad F'(x) = f(x)$]
+    Chain rule: $display(d/(d x) integral_a^(g(x)) f(t) d t = f(g(x)) g'(x))$
+
+    Both limits variable: $display(d/(d x) integral_(g(x))^(h(x)) f(t) d t = f(h(x)) h'(x) - f(g(x)) g'(x))$
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Fundamental Theorem of Calculus, Part 2* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display(integral_a^b f(x) d x = F(x) |_a^b = F(b) - F(a))$, #h(0.5em) where $F'(x) = f(x)$]
+    Power rule for antiderivatives: $display(integral x^n d x = x^(n + 1)/(n + 1) + C)$, $n != -1$. Full table in Sec 5.4.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.7]
+] <Example-5.7>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  FTC Part 1
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $display(d/(d x) integral_1^x sqrt(t^2 + 1) d t)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(d/(d x) integral_1^x sqrt(t^2 + 1) d t = sqrt(x^2 + 1))$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.8]
+] <Example-5.8>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  FTC Part 1 with the Chain Rule
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $display(d/(d x) integral_0^(x^3) cos t d t)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(cos(x^3) dot 3x^2 = 3x^2 cos(x^3))$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.9]
+] <Example-5.9>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Both Limits Variable
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $display(d/(d x) integral_x^(2x) t^3 d t)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $(2x)^3 dot 2 - x^3 dot 1 = 16x^3 - x^3 = 15x^3$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.10]
+] <Example-5.10>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  FTC Part 2
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral_1^4 (2x - 3 sqrt(x)) d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(integral_1^4 (2x - 3x^(1\/2)) d x = (x^2 - 2x^(3\/2)) |_1^4)$
+
+  $= (16 - 2(8)) - (1 - 2) = 0 - (-1) = 1$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.11]
+] <Example-5.11>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Average Value and the MVT for Integrals
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Find $f_"avg"$ of $f(x) = x^2$ on $[0, 3]$ and $c$ with $f(c) = f_"avg"$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(f_"avg" = 1/3 integral_0^3 x^2 d x = 1/3 dot x^3/3 |_0^3 = 1/3 dot 9 = 3)$
+
+  $c^2 = 3 => c = sqrt(3) in [0, 3]$
+]
+
+#line(length: 100%)
+
+== Sec 5.4 Integration Formulas and the Net Change Theorem
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Basic Integrals* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #table(columns: (1fr, 1fr), stroke: none, inset: 8pt,
+      [$display(integral x^n d x = x^(n + 1)/(n + 1) + C)$, $n != -1$], [$display(integral 1/x d x = ln|x| + C)$],
+      [$display(integral e^x d x = e^x + C)$], [$display(integral a^x d x = a^x/(ln a) + C)$],
+      [$display(integral sin x d x = -cos x + C)$], [$display(integral cos x d x = sin x + C)$],
+      [$display(integral sec^2 x d x = tan x + C)$], [$display(integral csc^2 x d x = -cot x + C)$],
+      [$display(integral sec x tan x d x = sec x + C)$], [$display(integral csc x cot x d x = -csc x + C)$],
+      [$display(integral 1/sqrt(1 - x^2) d x = arcsin x + C)$], [$display(integral 1/(1 + x^2) d x = arctan x + C)$],
+    )
+    Rewrite roots and fractions as powers first. Check: differentiate the answer to get the integrand.
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Net Change Theorem* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display(F(b) = F(a) + integral_a^b F'(x) d x)$]
+    Displacement: $display(integral_a^b v(t) d t)$ #h(1fr) Total distance: $display(integral_a^b |v(t)| d t)$ (split at zeros of $v$)
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Even and Odd Functions* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    Even ($f(-x) = f(x)$): $display(integral_(-a)^a f(x) d x = 2 integral_0^a f(x) d x)$ #h(1fr) Odd ($f(-x) = -f(x)$): $display(integral_(-a)^a f(x) d x = 0)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.12]
+] <Example-5.12>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Rewriting Before Integrating
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral_1^4 (x^2 + 1)/sqrt(x) d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(integral_1^4 (x^(3\/2) + x^(-1\/2)) d x = (2/5 x^(5\/2) + 2x^(1\/2)) |_1^4)$
+
+  $display(= (2/5(32) + 2(2)) - (2/5 + 2) = 84/5 - 12/5 = 72/5)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.13]
+] <Example-5.13>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Trigonometric Integral
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral_0^(pi\/2) (sin x + 2 cos x) d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display((-cos x + 2 sin x) |_0^(pi\/2) = (0 + 2) - (-1 + 0) = 3)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.14]
+] <Example-5.14>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Displacement vs. Total Distance
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $v(t) = t^2 - 4t + 3$ m/s on $[0, 4]$. Find the displacement and total distance traveled.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(F(t) = t^3/3 - 2t^2 + 3t)$; $quad F(0) = 0, quad F(1) = 4/3, quad F(3) = 0, quad F(4) = 4/3$
+
+  Displacement: $display(F(4) - F(0) = 4/3)$ m
+
+  $v(t) = (t - 1)(t - 3)$: $v > 0$ on $(0, 1)$, $v < 0$ on $(1, 3)$, $v > 0$ on $(3, 4)$
+
+  Distance: $display(|F(1) - F(0)| + |F(3) - F(1)| + |F(4) - F(3)| = 4/3 + 4/3 + 4/3 = 4)$ m
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.15]
+] <Example-5.15>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Even and Odd Functions
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral_(-2)^2 (x^4 + x^3) d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $x^4$ even, $x^3$ odd
+
+  $display(2 integral_0^2 x^4 d x + 0 = 2 dot x^5/5 |_0^2 = 2 dot 32/5 = 64/5)$
+]
+
+#line(length: 100%)
+
+== Sec 5.5 Substitution
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Substitution Rule* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    #align(center)[$display(integral f(g(x)) g'(x) d x = integral f(u) d u) quad quad u = g(x), quad d u = g'(x) d x$]
+    Definite: $display(integral_a^b f(g(x)) g'(x) d x = integral_(g(a))^(g(b)) f(u) d u)$ #h(0.5em) (change the limits; no back-substitution)
+]
+
+#block(
+  fill: rgb("#57575710"),
+  inset: 10pt,
+  width: 100%,
+  radius: 0pt,
+  breakable: false
+)[*Strategy* \
+    #line(length:100%, stroke: (thickness: 0.1pt))
+    1. Choose $u$ = the inner function (whose derivative appears as a factor, up to a constant).
+
+    2. Compute $d u = g'(x) d x$; solve for the leftover factor (e.g. $x d x = (d u)/2$).
+
+    3. Rewrite the integral entirely in $u$. Leftover $x$: solve $u = g(x)$ for $x$.
+
+    4. Integrate. #h(1fr) 5. Indefinite: substitute $u = g(x)$ back. Definite: evaluate at the new $u$-limits.
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.16]
+] <Example-5.16>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Basic Substitution
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral x(x^2 + 1)^5 d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(u = x^2 + 1 => d u = 2x d x => x d x = (d u)/2)$
+
+  $display(1/2 integral u^5 d u = u^6/12 + C = (x^2 + 1)^6/12 + C)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.17]
+] <Example-5.17>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Trigonometric Substitution of $u$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral sin^4 x cos x d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $u = sin x => d u = cos x d x$
+
+  $display(integral u^4 d u = u^5/5 + C = (sin^5 x)/5 + C)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.18]
+] <Example-5.18>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Leftover $x$
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral x sqrt(x - 1) d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $u = x - 1 => d u = d x, quad x = u + 1$
+
+  $display(integral (u + 1) u^(1\/2) d u = integral (u^(3\/2) + u^(1\/2)) d u = 2/5 u^(5\/2) + 2/3 u^(3\/2) + C)$
+
+  $display(= 2/5 (x - 1)^(5\/2) + 2/3 (x - 1)^(3\/2) + C)$
+]
+
+#block(inset: 5pt, width: auto, radius:0pt, fill: rgb("#57575710"))[
+  #text(fill: rgb(0,0,0), size: 10pt,)[Example 5.19]
+] <Example-5.19>
+
+#text(fill: rgb("#7d1e1e"), size: 9pt, weight: "bold")[
+  Definite Integral with Substitution
+]
+
+#text(fill: rgb(0,0,0), size: 9pt)[
+  Evaluate $display(integral_0^1 x^2 (1 + 2x^3)^5 d x)$.
+]
+
+#text(fill: rgb("#7d1e1e"), size: 9pt)[#sym.checkmark *solution*
+]
+\
+#text(fill: rgb(0,0,0), size: 9pt)[
+  $display(u = 1 + 2x^3 => d u = 6x^2 d x => x^2 d x = (d u)/6)$; $quad x = 0 => u = 1, quad x = 1 => u = 3$
+
+  $display(1/6 integral_1^3 u^5 d u = 1/6 dot u^6/6 |_1^3 = (729 - 1)/36 = 182/9)$
+]
